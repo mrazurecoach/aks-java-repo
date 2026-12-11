@@ -1,0 +1,37 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+resources:
+- repo: self
+
+variables:
+  dockerRegistryServiceConnection: '84f1e2cf-ca30-47e5-bc7b-a0cd7950afc4'
+  containerRegistry: 'myinstitutecr.azurecr.io'
+  imageRepository: 'myjavaimag'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  tag: '$(Build.BuildId)'
+
+stages:
+  - stage: build stage
+    displayName: imgage_build_and_push_stage
+    jobs:
+      - job: imgage_build_and_push_job
+        displayName: imgage_build_and_push_job
+        steps:
+        - task: Docker@2
+          displayName: 
+          inputs:
+            command: 'buildAndPush'
+            Dockerfile: '**/Dockerfile'
+            buildContext: '$(Build.SourcesDirectory)'
+            containerRegistry: $(dockerRegistryServiceConnection)
+            repository: 'myjavaimage'
+          
