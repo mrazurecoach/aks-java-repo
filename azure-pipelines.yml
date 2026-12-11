@@ -20,11 +20,11 @@ variables:
   tag: '$(Build.BuildId)'
 
 stages:
-  - stage: build stage
-    displayName: imgage_build_and_push_stage
+  - stage: build-stage
+    displayName: 
     jobs:
-      - job: imgage_build_and_push_job
-        displayName: imgage_build_and_push_job
+      - job: 
+        displayName: 
         steps:
         - task: Docker@2
           displayName: 
