@@ -31,7 +31,16 @@ stages:
         - task: Docker@2
           inputs:
             containerRegistry: 'ado2az'
-            repository: 'rajuimagejava'
+            repository: '$(repository)'
             command: 'buildAndPush'
-            Dockerfile: '$(Build.sourcesDirectory)/Dockerfile'
-            buildContext: '$(Build.sourcesDirectory)'
+            Dockerfile: '$(dockerfilePath)'
+            buildContext: '$(buildContext)'
+
+  - stage: deploy
+    displayName: 
+    dependsOn:
+    jobs:
+      - job: 
+        displayName: 
+        steps:
+          - 
