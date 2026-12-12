@@ -35,12 +35,3 @@ stages:
             command: 'buildAndPush'
             Dockerfile: '$(dockerfilePath)'
             buildContext: '$(buildContext)'
-
-  - stage: deploy
-    displayName: 
-    dependsOn:
-    jobs:
-      - job: 
-        displayName: 
-        steps:
-          - 
