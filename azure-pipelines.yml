@@ -7,9 +7,7 @@ trigger:
 - main
 
 pool:
-  name: Default
-  demands:
-  - Agent.Name -equals own-agent
+   name: own-agent
 
 resources:
 - repo: self
