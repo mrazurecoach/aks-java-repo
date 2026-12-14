@@ -16,7 +16,7 @@ variables:
   dockerRegistryServiceConnection: 'bcb5c2a9-0a4d-4cd6-8dce-569822e00bbf'
   containerRegistry: 'nariplace.azurecr.io'
   repository: 'rajuimage'
-  dockerfilePath: '$(Build.sourcesDirectory)/Dockerfile'
+  dockerfilePath: '$(Build.sourcesDirectory)/dockerfile'
   buildContext: '$(Build.sourcesDirectory)'
   tag: '(Build.BuildId)'
 
